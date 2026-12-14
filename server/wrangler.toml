@@ -1,0 +1,8 @@
+name = "hogwarts-grand-prix-save-api"
+main = "src/index.js"
+compatibility_date = "2026-12-14"
+
+[vars]
+GITHUB_OWNER = "wjkwon2010"
+GITHUB_REPO = "Harrypotterracinggameg"
+GITHUB_BRANCH = "main"
