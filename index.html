@@ -896,7 +896,7 @@ function updatePlayer(c,inp,dt,race){
   for(let k=0;k<3;k++){const i=idxAt(p,c.s+av*.12*k+4);target=Math.min(target,p.vmax[i]*g)}
   if(v>target*1.13+4){brk=Math.max(brk,clamp((v-target-3)/18,0,.34));thr=Math.min(thr,.25)}
  }
- c.steer+=clamp(str-c.steer,-dt*(Math.abs(str)<Math.abs(c.steer)?9:5.5),dt*(Math.abs(str)<Math.abs(c.steer)?9:5.5));
+ c.steer+=clamp(str-c.steer,-dt*(Math.abs(str)<Math.abs(c.steer)?10:7.5),dt*(Math.abs(str)<Math.abs(c.steer)?10:7.5));
  c.throttle=thr;c.brake=brk;
  /* longitudinal */
  const manual=race.manual&&sim;
@@ -924,9 +924,9 @@ function updatePlayer(c,inp,dt,race){
  c.ers=clamp(c.ers+(brk>0&&v>15?20:2.5)*dt,0,100);c.magic=clamp(c.magic+3.2*dt,0,100);
  c.brakeT=clamp(c.brakeT+(brk*av/92*.55-.17*st.cool*(c.brakeT>0?1:0))*dt,0,1.3);
  /* lateral */
- const dmax=.43/(1+Math.pow(av/48,1.18))+.035;
+ const dmax=.58/(1+Math.pow(av/48,1.18))+.045;
  let yaw=c.v*Math.tan(dmax*c.steer)/3.4;
- const latMax=amax*st.turn*st.lat*(sim?1.08:1.62);
+ const latMax=amax*st.turn*st.lat*(sim?1.08:2.05);
  if(!sim){
   const lim=latMax*(hand?1.35:1)/Math.max(av,6);yaw=clamp(yaw,-lim,lim);c.vs*=Math.exp(-9*dt);
  }else{
