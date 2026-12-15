@@ -362,11 +362,18 @@ const SCHOOL_CHAPTERS=[
 ];
 
 const OBJECTIVES=[
- {t:'Finish in the top 8',f:r=>r.pos<=8},{t:'Finish with under 30% damage',f:r=>r.damage<30},{t:'Gain at least 3 places',f:r=>r.gained>=3},
- {t:'Finish in the top 5',f:r=>r.pos<=5},{t:'Set the fastest lap',f:r=>r.fastest},
- {t:'Finish on the podium',f:r=>r.pos<=3},{t:'Finish ahead of Draco Malfoy',f:r=>r.beatRival},{t:'Make a pit stop and finish top 8',f:r=>r.stops>0&&r.pos<=8},{t:'Season Final: finish top 4',f:r=>r.pos<=4}
+ {t:'Finish in the top 8',f:r=>r.pos<=8},
+ {t:'Finish with under 30% damage',f:r=>r.damage<30},
+ {t:'Gain at least 3 places',f:r=>r.gained>=3},
+ {t:'Finish in the top 5',f:r=>r.pos<=5},
+ {t:'Set the fastest lap',f:r=>r.fastest},
+ {t:'Finish on the podium',f:r=>r.pos<=3},
+ {t:'Finish ahead of Draco Malfoy',f:r=>r.beatRival},
+ {t:'Make a pit stop and finish top 8',f:r=>r.stops>0&&r.pos<=8},
+ {t:'Season Final: finish top 4',f:r=>r.pos<=4},
+ {t:'Season Final: finish in the top 6',f:r=>r.pos<=6}
 ];
-/* Branching scenes, keyed season-race */
+  /* Branching scenes, keyed season-race */
 const SCENES={
  '1-4':{who:'Draco Malfoy',text:'Someone has been sneaking around the Slytherin garage. Hermione thinks you may have seen something. What did you notice?',ch:[['Tell him exactly what you saw',{vale:2,quist:0},'He studies you. "Honest. Inconvenient, but honest."'],['Say it is not your business',{vale:-2},'"I will remember that," he says, and he will.']]},
  '2-5':{who:'Rubeus Hagrid',text:'I found a dusty set of workshop plans in the castle. Professor Flitwick says we should show them to the staff before anyone tries to use them.',ch:[['Show it to Professor Flitwick',{council:2},'Professor Flitwick thanks you for being sensible and awards a pouch of Knuts.',2000],['Ask Hagrid to look at it',{quill:2,council:-1},'Hagrid promises to keep it safe and finds an extra development token.',0,1]]},
@@ -1679,7 +1686,7 @@ career(){const C=S.career,se=SEASONS[C.season-1];
 
 prep(){const C=S.career,se=SEASONS[C.season-1],ti=se.order[C.round],t=TRACKS[ti];
  return panel(t.name,`<p class="sub">${t.country}, ${(t.len/1000).toFixed(3)} km. Race ${C.round+1} of 10.</p>${trackSvg(ti)}
- <p class="goal"><b>Objective</b> ${OBJECTIVES[C.round].t} <small>+${money(600)}</small></p>
+ <p class="goal"><b>Objective</b> ${(OBJECTIVES[C.round]||{t:'Finish the race'}).t} <small>+${money(600)}</small></p>
  ${row('Forecast',`<b>${WX[se.wx[C.round]].n}${se.nights.includes(C.round)||t.night?', night':''}</b>`)}
  ${row('Starting tyres',select('career.compound',[['auto','Engineer\'s choice'],...Object.entries(COMPOUNDS).map(([k,c])=>[k,c.n])],C.compound))}
  ${row('Laps',select('settings.laps',[1,3,5,8,12].map(n=>[n,n]),S.settings.laps))}
@@ -1846,7 +1853,7 @@ function launchCareer(){
  const g=clamp(C.grid,0,11);ai.splice(g,0,me);
  startRace({track:ti,laps:+S.settings.laps,weather:se.wx[C.round],night:se.nights.includes(C.round),entrants:ai,season:C.season,champPos:C.round?champPos():0,
   title:`Season ${C.season}, race ${C.round+1}`,onFinish:careerFinish});
- msg('Objective: '+OBJECTIVES[C.round].t,'info');
+ msg('Objective: '+(OBJECTIVES[C.round]||{t:'Finish the race'}).t,'info');
 }
 ACT.raceQuick=()=>{
  const n=+S.settings.grid,ai=[...DRIVERS.keys()].slice(0,n-1).map(i=>driverEntry(i,SEASONS[Math.min(6,unlockedSeason()-1)].pace*[.945,1,1.03][S.settings.difficulty]));
