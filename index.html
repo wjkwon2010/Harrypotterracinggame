@@ -1233,7 +1233,7 @@ addEventListener('keyup',e=>held.delete(e.code));
 addEventListener('blur',()=>{held.clear();for(const k in touch)touch[k]=0});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&race&&!race.online&&race.state!=='done'&&!race.paused)togglePause()});
 function readInput(){
- let throttle=isHeld('up')?1:0,brake=isHeld('down')?1:0,steer=(isHeld('right')?1:0)-(isHeld('left')?1:0),boost=isHeld('boost'),handbrake=isHeld('handbrake');
+ let throttle=isHeld('up')?1:0,brake=isHeld('down')?1:0,steer=(isHeld('left')?1:0)-(isHeld('right')?1:0),boost=isHeld('boost'),handbrake=isHeld('handbrake');
  if(useTouch){throttle=Math.max(throttle,touch.gas);brake=Math.max(brake,touch.brake);boost=boost||!!touch.boost;
   const st=S.settings.steerStyle;
   if(st==='buttons')steer+=touch.right-touch.left;else if(st==='wheel')steer-=touch.wheel;else if(st==='tilt'&&tilt!==null)steer+=tilt;
